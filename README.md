@@ -7,7 +7,7 @@ Symfony bundle hydrates that placeholder with live product data on shop requests
 
 ## Status
 
-Scaffold only. Functionality lands in subsequent tasks (A2–A6).
+Currently a scaffold; functionality is being added incrementally.
 
 ## Install
 
@@ -23,10 +23,12 @@ require the package in your Statamic site's `composer.json`:
         }
     ],
     "require": {
-        "caesargustav/statamic-mauve-products": "^0.1"
+        "caesargustav/statamic-mauve-products": "dev-main"
     }
 }
 ```
+
+Once a stable version is tagged, switch to a constraint like `^1.0`.
 
 Then:
 
@@ -63,8 +65,8 @@ The addon emits a placeholder element of the shape:
 ```
 
 The Symfony shop bundle (`caesargustav/mauve-external-cms-bundle`) detects this
-element on shop requests and replaces it with rendered product data. TBD as
-tasks A2–A6 land.
+element on shop requests and replaces it with rendered product data. Details
+will be filled in as the addon's functionality is built out incrementally.
 
 ## Development
 
