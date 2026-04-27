@@ -21,6 +21,8 @@ class MauveProductTag extends Tags
         try {
             return app(MauveApiClient::class)->fetchProduct($pzn);
         } catch (MauveApiException $e) {
+            report($e);
+
             return null;
         }
     }

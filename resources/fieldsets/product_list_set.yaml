@@ -1,10 +1,10 @@
-title: 'Product List'
+title: 'Produktliste'
 fields:
   -
     handle: headline
     field:
       type: text
-      display: Headline
+      display: 'Überschrift'
       instructions: 'Live-Vorschau zeigt Beispieldaten. Im Shop werden echte Produkt-Sliders mit aktuellen Preisen angezeigt.'
       required: false
       listable: hidden
@@ -12,13 +12,13 @@ fields:
     handle: products
     field:
       type: mauve_product_picker
-      display: Products
+      display: 'Produkte'
       required: true
       listable: hidden
   -
     handle: variant
     field:
       type: text
-      display: Variant
+      display: 'Variante'
       required: false
       listable: hidden

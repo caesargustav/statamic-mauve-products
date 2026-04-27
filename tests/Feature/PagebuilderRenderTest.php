@@ -1,7 +1,6 @@
 <?php
 
 use Caesargustav\MauveProducts\Services\MauveApiClient;
-use Statamic\Facades\Parse;
 
 function fakeMauveClientFor(array $byPzn): MauveApiClient
 {

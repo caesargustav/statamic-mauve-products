@@ -22,6 +22,7 @@ class ServiceProvider extends AddonServiceProvider
         MauveProductTag::class,
     ];
 
+    // Override Statamic's default (derived from the composer slug) so `mauve-products::` references resolve.
     protected $viewNamespace = 'mauve-products';
 
     protected $fieldsetNamespace = 'mauve-products';
