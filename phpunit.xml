@@ -21,4 +21,7 @@
             <directory>src</directory>
         </include>
     </source>
+    <php>
+        <env name="APP_KEY" value="base64:AckfvVwYqMr0VxV2FbBmH3xvXkMQGZ9oxBp4u0AbECs="/>
+    </php>
 </phpunit>
