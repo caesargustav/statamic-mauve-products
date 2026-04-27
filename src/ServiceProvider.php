@@ -2,8 +2,33 @@
 
 namespace Caesargustav\MauveProducts;
 
+use Caesargustav\MauveProducts\Services\MauveApiClient;
+use GuzzleHttp\Client;
 use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    public function register(): void
+    {
+        parent::register();
+
+        $this->mergeConfigFrom(__DIR__ . '/../config/mauve-products.php', 'mauve-products');
+
+        $this->app->singleton(MauveApiClient::class, function ($app) {
+            return new MauveApiClient(
+                new Client([
+                    'base_uri' => config('mauve-products.api_base_url'),
+                ]),
+                $app->make('cache.store'),
+                config('mauve-products'),
+            );
+        });
+    }
+
+    public function bootAddon(): void
+    {
+        $this->publishes([
+            __DIR__ . '/../config/mauve-products.php' => config_path('mauve-products.php'),
+        ], 'mauve-products-config');
+    }
 }
