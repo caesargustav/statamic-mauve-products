@@ -1,0 +1,17 @@
+<div data-mauve-preview-notice class="hls-bg-yellow-100 hls-border-yellow-400 hls-p-2 hls-text-sm">
+  Live-Vorschau – wird im Shop durch echte Produkte ersetzt
+</div>
+
+{{ if headline }}
+  <h2 class="hls-text-2xl hls-font-bold hls-mb-4">{{ headline }}</h2>
+{{ /if }}
+
+<div data-mauve-product-list
+     data-pzns="{{ products | pluck('pzn') | join(',') }}"
+     {{ if variant }}data-variant="{{ variant }}"{{ /if }}>
+  <div class="hls-grid hls-grid-cols-3 hls-gap-4">
+    {{ products }}
+      {{ partial:mauve-products::product_card :pzn="pzn" }}
+    {{ /products }}
+  </div>
+</div>

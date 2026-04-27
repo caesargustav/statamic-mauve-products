@@ -3,6 +3,7 @@
 namespace Caesargustav\MauveProducts;
 
 use Caesargustav\MauveProducts\Services\MauveApiClient;
+use Caesargustav\MauveProducts\Tags\MauveProductTag;
 use GuzzleHttp\Client;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
@@ -16,6 +17,14 @@ class ServiceProvider extends AddonServiceProvider
     protected $fieldtypes = [
         Fieldtypes\MauveProductPicker::class,
     ];
+
+    protected $tags = [
+        MauveProductTag::class,
+    ];
+
+    protected $viewNamespace = 'mauve-products';
+
+    protected $fieldsetNamespace = 'mauve-products';
 
     public function register(): void
     {

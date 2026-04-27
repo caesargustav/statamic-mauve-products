@@ -1,0 +1,14 @@
+{{ product = {mauve_product :pzn="pzn"} }}
+{{ if product }}
+  <div data-mauve-product-card data-pzn="{{ pzn }}" class="hls-border hls-rounded hls-p-2 hls-flex hls-flex-col hls-gap-2">
+    {{ if product:image_url }}
+      <img src="{{ product:image_url }}" alt="{{ product:name }}" class="hls-w-full hls-h-32 hls-object-contain" />
+    {{ /if }}
+    <div class="hls-text-sm hls-font-semibold">{{ product:name }}</div>
+    <div class="hls-text-xs hls-text-gray-600">Vorschau-Preis: {{ product:price }}</div>
+  </div>
+{{ else }}
+  <div data-mauve-product-card data-pzn="{{ pzn }}" class="hls-border hls-rounded hls-p-2 hls-text-sm hls-text-gray-500">
+    Vorschau nicht verfügbar
+  </div>
+{{ /if }}
