@@ -15,6 +15,15 @@ function bindFakeMauveClient(callable $handler): \Mockery\MockInterface
     return $mock;
 }
 
+function bindUnusedMauveClient(): \Mockery\MockInterface
+{
+    $mock = Mockery::mock(MauveApiClient::class);
+    $mock->shouldNotReceive('fetchProduct');
+    app()->instance(MauveApiClient::class, $mock);
+
+    return $mock;
+}
+
 function makeProductsField(array $value): Field
 {
     return (new Field('products', ['type' => 'mauve_product_picker']))
@@ -62,21 +71,17 @@ test('fails when the API throws (cold cache + outage)', function () {
 });
 
 test('fails on invalid PZN format and never calls the API', function () {
-    $mock = Mockery::mock(MauveApiClient::class);
-    // The closure-based API rule must not be added for malformed PZNs.
-    $mock->shouldNotReceive('fetchProduct');
-    app()->instance(MauveApiClient::class, $mock);
+    bindUnusedMauveClient();
 
     $validator = validateField(makeProductsField([['pzn' => 'abc']]));
 
     expect($validator->fails())->toBeTrue()
-        ->and($validator->errors()->first('products.0.pzn'))->not->toBe('');
+        ->and($validator->errors()->first('products.0.pzn'))
+        ->toContain('format');
 });
 
 test('fails when the array is empty', function () {
-    $mock = Mockery::mock(MauveApiClient::class);
-    $mock->shouldNotReceive('fetchProduct');
-    app()->instance(MauveApiClient::class, $mock);
+    bindUnusedMauveClient();
 
     $validator = validateField(makeProductsField([]));
 

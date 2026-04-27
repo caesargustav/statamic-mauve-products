@@ -12,6 +12,8 @@ class MauveProductPicker extends Fieldtype
 
     protected $component = 'mauve-product-picker';
 
+    private const PZN_REGEX = '/^[0-9]{7,8}$/';
+
     public function defaultValue()
     {
         return [];
@@ -73,10 +75,9 @@ class MauveProductPicker extends Fieldtype
             $pzn = is_array($row) && isset($row['pzn']) ? trim((string) $row['pzn']) : '';
             $key = "{$handle}.{$i}.pzn";
 
-            // Format check runs first; if it fails, the closure-based API check is skipped by the validator.
-            $rowRules = ['required', 'string', 'regex:/^[0-9]{7,8}$/'];
+            $rowRules = ['required', 'string', 'regex:'.self::PZN_REGEX];
 
-            if ($pzn !== '' && preg_match('/^[0-9]{7,8}$/', $pzn)) {
+            if ($pzn !== '' && preg_match(self::PZN_REGEX, $pzn)) {
                 $rowRules[] = function ($attribute, $value, $fail) use ($pzn) {
                     $client = app(MauveApiClient::class);
                     try {
