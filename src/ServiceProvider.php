@@ -12,6 +12,10 @@ class ServiceProvider extends AddonServiceProvider
         'cp' => __DIR__ . '/../routes/cp.php',
     ];
 
+    protected $fieldtypes = [
+        Fieldtypes\MauveProductPicker::class,
+    ];
+
     public function register(): void
     {
         parent::register();
@@ -36,5 +40,7 @@ class ServiceProvider extends AddonServiceProvider
         $this->publishes([
             __DIR__ . '/../config/mauve-products.php' => config_path('mauve-products.php'),
         ], 'mauve-products-config');
+
+        $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'mauve-products');
     }
 }
