@@ -127,6 +127,24 @@ test('cache hit across instances: a second client reads cache, no HTTP', functio
         ->and($result['pzn'])->toBe('12345678');
 });
 
+test('non-JSON 200 body throws MauveApiException', function () use ($makeClient) {
+    [$client] = $makeClient([new Response(200, [], 'not json')]);
+
+    expect(fn () => $client->fetchProduct('12345678'))->toThrow(MauveApiException::class);
+});
+
+test('per-request memo caches null on 404 (single HTTP call across two fetches)', function () use ($makeClient) {
+    $history = [];
+    [$client] = $makeClient([new Response(404)], $history);
+
+    $first = $client->fetchProduct('12345678');
+    $second = $client->fetchProduct('12345678');
+
+    expect($first)->toBeNull()
+        ->and($second)->toBeNull()
+        ->and($history)->toHaveCount(1);
+});
+
 test('basic auth header is set on outgoing request', function () use ($makeClient) {
     $body = json_encode(['pzn' => '12345678', 'name' => 'X', 'imageUrl' => null, 'price' => null]);
 

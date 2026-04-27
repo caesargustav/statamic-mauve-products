@@ -4,10 +4,8 @@ namespace Caesargustav\MauveProducts\Services;
 
 use Caesargustav\MauveProducts\Exceptions\MauveApiException;
 use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ConnectException;
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Contracts\Cache\Repository as CacheRepository;
-use Throwable;
 
 class MauveApiClient
 {
@@ -47,21 +45,9 @@ class MauveApiClient
                 ],
                 'http_errors' => false,
             ]);
-        } catch (ConnectException $e) {
+        } catch (GuzzleException $e) {
             throw new MauveApiException(
-                "Network error contacting mauve API for PZN {$pzn}: {$e->getMessage()}",
-                0,
-                $e,
-            );
-        } catch (RequestException $e) {
-            throw new MauveApiException(
-                "Request error contacting mauve API for PZN {$pzn}: {$e->getMessage()}",
-                0,
-                $e,
-            );
-        } catch (Throwable $e) {
-            throw new MauveApiException(
-                "Unexpected error contacting mauve API for PZN {$pzn}: {$e->getMessage()}",
+                "Mauve API request failed for PZN {$pzn}: {$e->getMessage()}",
                 0,
                 $e,
             );
@@ -73,12 +59,8 @@ class MauveApiClient
             return null;
         }
 
-        if ($status >= 500) {
-            throw new MauveApiException("Mauve API returned {$status} for PZN {$pzn}");
-        }
-
-        if ($status < 200 || $status >= 300) {
-            throw new MauveApiException("Mauve API returned unexpected status {$status} for PZN {$pzn}");
+        if ($status !== 200) {
+            throw new MauveApiException("Mauve API returned status {$status} for PZN {$pzn}");
         }
 
         $raw = json_decode((string) $response->getBody(), true);

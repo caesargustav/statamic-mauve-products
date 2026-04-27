@@ -17,7 +17,9 @@ class ServiceProvider extends AddonServiceProvider
         $this->app->singleton(MauveApiClient::class, function ($app) {
             return new MauveApiClient(
                 new Client([
-                    'base_uri' => config('mauve-products.api_base_url'),
+                    'base_uri'        => config('mauve-products.api_base_url'),
+                    'connect_timeout' => 2,
+                    'timeout'         => 5,
                 ]),
                 $app->make('cache.store'),
                 config('mauve-products'),
