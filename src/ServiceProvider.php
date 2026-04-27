@@ -5,6 +5,7 @@ namespace Caesargustav\MauveProducts;
 use Caesargustav\MauveProducts\Services\MauveApiClient;
 use GuzzleHttp\Client;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Statamic;
 
 class ServiceProvider extends AddonServiceProvider
 {
@@ -41,6 +42,12 @@ class ServiceProvider extends AddonServiceProvider
             __DIR__ . '/../config/mauve-products.php' => config_path('mauve-products.php'),
         ], 'mauve-products-config');
 
+        $this->publishes([
+            __DIR__ . '/../resources/dist' => public_path('vendor/mauve-products'),
+        ], 'mauve-products-assets');
+
         $this->loadTranslationsFrom(__DIR__ . '/../resources/lang', 'mauve-products');
+
+        Statamic::script('mauve-products', 'cp.js');
     }
 }

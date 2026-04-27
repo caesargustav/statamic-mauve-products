@@ -36,7 +36,12 @@ Then:
 composer require caesargustav/statamic-mauve-products
 php please vendor:publish --tag=mauve-products-config
 php please vendor:publish --tag=mauve-products-fieldsets
+php please vendor:publish --tag=mauve-products-assets
 ```
+
+The `mauve-products-assets` tag publishes the compiled control-panel JS to
+`public/vendor/mauve-products/`. Statamic loads it via `Statamic::script()`,
+exposing the `mauve_product_picker` fieldtype in the CP.
 
 ## Fieldset usage
 
@@ -73,4 +78,14 @@ will be filled in as the addon's functionality is built out incrementally.
 ```bash
 composer install
 vendor/bin/pest
+
+# CP Vue component build (requires Node >= 18)
+npm install
+npm run build       # one-shot build into resources/dist/js/cp.js
+npm run dev         # watch mode while iterating on the Vue component
 ```
+
+The compiled `resources/dist/js/cp.js` is committed to the repository so
+consumers installing the addon via Composer do not need a Node toolchain;
+they just run `php please vendor:publish --tag=mauve-products-assets` to
+copy the file into their project's `public/vendor/mauve-products/` folder.

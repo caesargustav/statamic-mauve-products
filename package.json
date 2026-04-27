@@ -1,0 +1,14 @@
+{
+    "name": "statamic-mauve-products",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite build --watch"
+    },
+    "devDependencies": {
+        "@vitejs/plugin-vue": "^5.0.0",
+        "vite": "^5.0.0",
+        "vue": "^3.4.0"
+    }
+}
