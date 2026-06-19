@@ -1,0 +1,13 @@
+laravel: '@testbench'
+
+env:
+  APP_ENV: testing
+  APP_KEY: base64:AckfvVwYqMr0VxV2FbBmH3xvXkMQGZ9oxBp4u0AbECs=
+  CACHE_STORE: array
+  DB_CONNECTION: sqlite
+  DB_DATABASE: ':memory:'
+  QUEUE_CONNECTION: sync
+  SESSION_DRIVER: array
+
+workbench:
+  install: false
