@@ -43,6 +43,26 @@ test('returns 200 with product on hit', function () {
     ]);
 });
 
+test('returns 200 for a long shop article number', function (string $productNumber) {
+    authenticateAsCpUser();
+
+    $product = [
+        'pzn'       => $productNumber,
+        'name'      => 'Ohrwickel',
+        'image_url' => null,
+        'price'     => 25.50,
+    ];
+
+    app()->instance(MauveApiClient::class, fakeMauveClient(fn (string $number) => $product));
+
+    $this->getJson("/cp/mauve-products/lookup?pzn={$productNumber}")
+        ->assertOk()
+        ->assertExactJson([
+            'ok'      => true,
+            'product' => $product,
+        ]);
+})->with(['13 digits' => '2601003235819', '14 digits' => '12345678901234']);
+
 test('returns 404 when product is not found', function () {
     authenticateAsCpUser();
 
@@ -79,13 +99,13 @@ test('returns 422 when pzn is missing', function () {
     $response->assertStatus(422);
 });
 
-test('returns 422 when pzn has bad format', function () {
+test('returns 422 when product number has an invalid format', function (string $productNumber) {
     authenticateAsCpUser();
 
-    $response = $this->getJson('/cp/mauve-products/lookup?pzn=abc');
+    $response = $this->getJson("/cp/mauve-products/lookup?pzn={$productNumber}");
 
     $response->assertStatus(422);
-});
+})->with(['non numeric' => 'abc', 'too short' => '123456', 'too long' => '123456789012345']);
 
 test('rejects unauthenticated requests', function () {
     $response = $this->getJson('/cp/mauve-products/lookup?pzn=12345678');

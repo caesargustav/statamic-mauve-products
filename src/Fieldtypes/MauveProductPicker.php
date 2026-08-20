@@ -12,7 +12,12 @@ class MauveProductPicker extends Fieldtype
 
     protected $component = 'mauve-product-picker';
 
-    private const PZN_REGEX = '/^[0-9]{7,8}$/';
+    /**
+     * PZNs use seven or eight digits, while shop-only products can use
+     * thirteen or fourteen digit article numbers. Keep the persisted `pzn`
+     * key for backwards compatibility with existing pagebuilder data.
+     */
+    private const PRODUCT_NUMBER_REGEX = '/^[0-9]{7,14}$/';
 
     public function defaultValue()
     {
@@ -75,9 +80,9 @@ class MauveProductPicker extends Fieldtype
             $pzn = is_array($row) && isset($row['pzn']) ? trim((string) $row['pzn']) : '';
             $key = "{$handle}.{$i}.pzn";
 
-            $rowRules = ['required', 'string', 'regex:'.self::PZN_REGEX];
+            $rowRules = ['required', 'string', 'regex:'.self::PRODUCT_NUMBER_REGEX];
 
-            if ($pzn !== '' && preg_match(self::PZN_REGEX, $pzn)) {
+            if ($pzn !== '' && preg_match(self::PRODUCT_NUMBER_REGEX, $pzn)) {
                 $rowRules[] = function ($attribute, $value, $fail) use ($pzn) {
                     $client = app(MauveApiClient::class);
                     try {

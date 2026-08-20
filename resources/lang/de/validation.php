@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'unknown_pzn' => 'PZN :pzn konnte nicht über die Mauve-API verifiziert werden.',
+    'unknown_pzn' => 'Produktnummer :pzn konnte nicht über die Mauve-API verifiziert werden.',
 ];

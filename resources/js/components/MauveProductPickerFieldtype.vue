@@ -15,9 +15,9 @@
                     type="text"
                     class="input-text w-32"
                     :value="row.pzn"
-                    :placeholder="__('mauve-products::ui.pzn_placeholder', 'PZN')"
+                    :placeholder="__('mauve-products::ui.product_number_placeholder', 'Produktnummer')"
                     inputmode="numeric"
-                    pattern="[0-9]{7,8}"
+                    pattern="[0-9]{7,14}"
                     :readonly="readOnly"
                     @input="onPznInput(index, $event)"
                     @blur="lookup(index)"
@@ -66,7 +66,7 @@
 </template>
 
 <script>
-const PZN_REGEX = /^[0-9]{7,8}$/;
+const PRODUCT_NUMBER_REGEX = /^[0-9]{7,14}$/;
 let _uid = 0;
 const nextId = () => `mpp_${++_uid}`;
 
@@ -98,7 +98,7 @@ export default {
 
     mounted() {
         this.rows.forEach((row, i) => {
-            if (PZN_REGEX.test(row.pzn) && row.state === 'idle') this.lookup(i);
+            if (PRODUCT_NUMBER_REGEX.test(row.pzn) && row.state === 'idle') this.lookup(i);
         });
     },
 
@@ -141,7 +141,7 @@ export default {
         async lookup(i) {
             const row = this.rows[i];
             if (!row || !row.pzn) return;
-            if (!PZN_REGEX.test(row.pzn)) {
+            if (!PRODUCT_NUMBER_REGEX.test(row.pzn)) {
                 row.state = 'error';
                 row.message = this.__('mauve-products::ui.invalid_format', 'Invalid format');
                 return;
@@ -171,7 +171,7 @@ export default {
                     row.product = data.product;
                 } else if (status === 404) {
                     row.state = 'error';
-                    row.message = this.__('mauve-products::ui.unknown_pzn', 'Unknown PZN');
+                    row.message = this.__('mauve-products::ui.unknown_product_number', 'Unknown product number');
                 } else if (status === 422) {
                     row.state = 'error';
                     row.message = this.__('mauve-products::ui.invalid_format', 'Invalid format');

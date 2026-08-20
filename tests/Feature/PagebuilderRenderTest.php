@@ -67,6 +67,21 @@ test('renders fallback card when api returns null but data-pzns stays correct', 
     expect($html)->toContain('data-pzn="23456789"');
 });
 
+test('preserves thirteen and fourteen digit shop article numbers for hydration', function () {
+    app()->instance(MauveApiClient::class, fakeMauveClientFor([]));
+
+    $html = renderProductList([
+        'products' => [
+            ['pzn' => '2601003235819'],
+            ['pzn' => '12345678901234'],
+        ],
+    ]);
+
+    expect($html)->toContain('data-pzns="2601003235819,12345678901234"');
+    expect($html)->toContain('data-pzn="2601003235819"');
+    expect($html)->toContain('data-pzn="12345678901234"');
+});
+
 test('renders optional headline only when provided', function () {
     app()->instance(MauveApiClient::class, fakeMauveClientFor([]));
 

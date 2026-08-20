@@ -16,7 +16,7 @@ class ProductLookupController
     public function show(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'pzn' => ['required', 'string', 'regex:/^[0-9]{7,8}$/'],
+            'pzn' => ['required', 'string', 'regex:/^[0-9]{7,14}$/'],
         ]);
 
         try {

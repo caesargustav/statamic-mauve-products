@@ -38,7 +38,7 @@ function validateField(Field $field): \Illuminate\Contracts\Validation\Validator
     );
 }
 
-test('passes when PZN resolves to a product', function () {
+test('passes when a PZN resolves to a product', function () {
     bindFakeMauveClient(fn (string $pzn) => [
         'pzn' => $pzn, 'name' => 'Drug', 'image_url' => null, 'price' => 1.0,
     ]);
@@ -47,6 +47,16 @@ test('passes when PZN resolves to a product', function () {
 
     expect($validator->fails())->toBeFalse();
 });
+
+test('passes when a thirteen or fourteen digit shop article number resolves to a product', function (string $productNumber) {
+    bindFakeMauveClient(fn (string $number) => [
+        'pzn' => $number, 'name' => 'Shop product', 'image_url' => null, 'price' => 1.0,
+    ]);
+
+    $validator = validateField(makeProductsField([['pzn' => $productNumber]]));
+
+    expect($validator->fails())->toBeFalse();
+})->with(['13 digits' => '2601003235819', '14 digits' => '12345678901234']);
 
 test('fails when PZN is unknown to the API', function () {
     bindFakeMauveClient(fn (string $pzn) => null);
@@ -70,7 +80,7 @@ test('fails when the API throws (cold cache + outage)', function () {
         ->toContain('12345678');
 });
 
-test('fails on invalid PZN format and never calls the API', function () {
+test('fails on an invalid product-number format and never calls the API', function () {
     bindUnusedMauveClient();
 
     $validator = validateField(makeProductsField([['pzn' => 'abc']]));
@@ -79,6 +89,16 @@ test('fails on invalid PZN format and never calls the API', function () {
         ->and($validator->errors()->first('products.0.pzn'))
         ->toContain('format');
 });
+
+test('rejects numeric product numbers outside the supported range', function (string $productNumber) {
+    bindUnusedMauveClient();
+
+    $validator = validateField(makeProductsField([['pzn' => $productNumber]]));
+
+    expect($validator->fails())->toBeTrue()
+        ->and($validator->errors()->first('products.0.pzn'))
+        ->toContain('format');
+})->with(['too short' => '123456', 'too long' => '123456789012345']);
 
 test('fails when the array is empty', function () {
     bindUnusedMauveClient();
